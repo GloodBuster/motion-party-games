@@ -107,8 +107,11 @@ function getActivePlayer(): PlayerState {
 function buildControllerBaseUrl(): string {
   if (customBaseUrl) return customBaseUrl.replace(/\/+$/, '');
   const protocol = window.location.protocol;
-  const host = detectedLanIp ?? window.location.hostname;
-  return `${protocol}//${host}:5174`;
+  if (window.location.port === '5173') {
+    const host = detectedLanIp ?? window.location.hostname;
+    return `${protocol}//${host}:5174`;
+  }
+  return `${window.location.origin}/controller`;
 }
 
 async function renderQrCode(): Promise<void> {
@@ -567,8 +570,11 @@ applyUrlBtn.addEventListener('click', () => {
 
 openSimBtn.addEventListener('click', () => {
   if (currentRoomCode === '----') return;
-  const protocol = window.location.protocol;
-  const url = `${protocol}//${window.location.hostname}:5174/?room=${encodeURIComponent(currentRoomCode)}&sim=1`;
+  const baseUrl =
+    window.location.port === '5173'
+      ? `${window.location.protocol}//${window.location.hostname}:5174`
+      : `${window.location.origin}/controller`;
+  const url = `${baseUrl}/?room=${encodeURIComponent(currentRoomCode)}&sim=1`;
   window.open(url, 'motion-party-controller', 'width=430,height=820');
 });
 

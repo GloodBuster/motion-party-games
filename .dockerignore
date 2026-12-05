@@ -1,0 +1,12 @@
+node_modules
+dist
+apps/*/dist
+.git
+.gitignore
+*.log
+.env
+.env.*
+docs
+README.md
+AGENTS.md
+.agents
